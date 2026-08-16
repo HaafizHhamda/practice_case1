@@ -1,10 +1,10 @@
 import psycopg2
 from config import load_config
 
-def create_tables():
+def query_tables(sql_file_path):
     try:
         # Membaca file SQL external
-        with open('create&import.sql', 'r') as file:
+        with open(sql_file_path, 'r') as file:
             sql_script = file.read()
 
         config = load_config()
@@ -15,4 +15,5 @@ def create_tables():
     except (Exception, psycopg2.DatabaseError) as error:
         print(error)
 if __name__ == '__main__':
-    create_tables()
+    query_tables(sql_file_path='create&import.sql')
+  
